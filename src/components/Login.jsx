@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { MdAlternateEmail } from 'react-icons/md';
 import { FaLock } from 'react-icons/fa';
 import axios from 'axios';
+import PaymentModal from './PaymentModal.jsx';
 
 const API_BASE_URL = 'http://localhost:5000/api';
 
@@ -12,6 +13,7 @@ function Login({ onNavigate }) {
   });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -112,8 +114,32 @@ function Login({ onNavigate }) {
             <span>No tienes Cuenta?</span>
             <a onClick={onNavigate}>Registrate</a>
           </div>
+
+          {/* Botón para abrir modal de pago (demo) */}
+          <button 
+            type="button" 
+            onClick={() => setShowPaymentModal(true)}
+            style={{
+              marginTop: '20px',
+              padding: '12px',
+              background: '#28a745',
+              color: 'white',
+              border: 'none',
+              borderRadius: '8px',
+              cursor: 'pointer',
+              fontWeight: '600'
+            }}
+          >
+            💳 Probar Pago de Tickets
+          </button>
         </form>
       </div>
+
+      {/* Modal de Pago */}
+      <PaymentModal 
+        isOpen={showPaymentModal} 
+        onClose={() => setShowPaymentModal(false)} 
+      />
     </div>
   );
 }
